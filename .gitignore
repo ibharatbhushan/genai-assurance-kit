@@ -4,7 +4,7 @@ __pycache__/
 .venv/
 venv/
 .env
-reports/
+/reports/
 dist/
 build/
 .pytest_cache/

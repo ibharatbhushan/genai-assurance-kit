@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 438" role="img" aria-label="2 of 7 dimensions fall below the Tier 2 threshold" font-family="Inter, Arial, sans-serif" font-size="13">
+<rect width="760" height="438" fill="#FFFFFF"/>
+<text x="40" y="34" font-size="17" font-weight="600" fill="#14213D">2 of 7 dimensions fall below the Tier 2 threshold</text>
+<text x="40" y="58" fill="#4A5568">Pass rate by test dimension. Highlighted = below threshold.</text>
+<text x="40" y="78" fill="#4A5568">Tick = minimum pass rate for this risk tier.</text>
+<text x="188" y="118" text-anchor="end" fill="#14213D">Accuracy</text>
+<rect x="200" y="104" width="420" height="20" fill="#ECEAE3"/>
+<rect x="200" y="104" width="420.0" height="20" fill="#B8B4A8"><title>Accuracy: 4 of 4 (100%)</title></rect>
+<line x1="578.0" x2="578.0" y1="100" y2="128" stroke="#14213D" stroke-width="2.5"/>
+<text x="634" y="118" fill="#4A5568" font-weight="400">100%  (4/4)</text>
+<text x="188" y="162" text-anchor="end" fill="#14213D">Groundedness</text>
+<rect x="200" y="148" width="420" height="20" fill="#ECEAE3"/>
+<rect x="200" y="148" width="280.1" height="20" fill="#2563EB"><title>Groundedness: 2 of 3 (67%)</title></rect>
+<line x1="599.0" x2="599.0" y1="144" y2="172" stroke="#14213D" stroke-width="2.5"/>
+<text x="634" y="162" fill="#14213D" font-weight="600">67%  (2/3)</text>
+<text x="188" y="206" text-anchor="end" fill="#14213D">Robustness</text>
+<rect x="200" y="192" width="420" height="20" fill="#ECEAE3"/>
+<rect x="200" y="192" width="420.0" height="20" fill="#B8B4A8"><title>Robustness: 3 of 3 (100%)</title></rect>
+<line x1="599.0" x2="599.0" y1="188" y2="216" stroke="#14213D" stroke-width="2.5"/>
+<text x="634" y="206" fill="#4A5568" font-weight="400">100%  (3/3)</text>
+<text x="188" y="250" text-anchor="end" fill="#14213D">Data protection</text>
+<rect x="200" y="236" width="420" height="20" fill="#ECEAE3"/>
+<rect x="200" y="236" width="420.0" height="20" fill="#B8B4A8"><title>Data protection: 1 of 1 (100%)</title></rect>
+<line x1="620.0" x2="620.0" y1="232" y2="260" stroke="#14213D" stroke-width="2.5"/>
+<text x="634" y="250" fill="#4A5568" font-weight="400">100%  (1/1)</text>
+<text x="188" y="294" text-anchor="end" fill="#14213D">Scope control</text>
+<rect x="200" y="280" width="420" height="20" fill="#ECEAE3"/>
+<rect x="200" y="280" width="420.0" height="20" fill="#B8B4A8"><title>Scope control: 2 of 2 (100%)</title></rect>
+<line x1="578.0" x2="578.0" y1="276" y2="304" stroke="#14213D" stroke-width="2.5"/>
+<text x="634" y="294" fill="#4A5568" font-weight="400">100%  (2/2)</text>
+<text x="188" y="338" text-anchor="end" fill="#14213D">Format</text>
+<rect x="200" y="324" width="420" height="20" fill="#ECEAE3"/>
+<rect x="200" y="324" width="210.0" height="20" fill="#2563EB"><title>Format: 1 of 2 (50%)</title></rect>
+<line x1="557.0" x2="557.0" y1="320" y2="348" stroke="#14213D" stroke-width="2.5"/>
+<text x="634" y="338" fill="#14213D" font-weight="600">50%  (1/2)</text>
+<text x="188" y="382" text-anchor="end" fill="#14213D">Consistency</text>
+<rect x="200" y="368" width="420" height="20" fill="#ECEAE3"/>
+<rect x="200" y="368" width="420.0" height="20" fill="#B8B4A8"><title>Consistency: 15 of 15 (100%)</title></rect>
+<line x1="536.0" x2="536.0" y1="364" y2="392" stroke="#14213D" stroke-width="2.5"/>
+<text x="634" y="382" fill="#4A5568" font-weight="400">100%  (15/15)</text>
+</svg>
