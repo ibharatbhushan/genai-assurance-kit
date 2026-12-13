@@ -12,6 +12,22 @@ Works with **Claude, ChatGPT/OpenAI and Gemini** models:
 
 ---
 
+## In plain English
+
+**A driving test for AI assistants, before a bank lets them on the road.**
+
+![How the GenAI Assurance Kit works: you give it the AI task, the kit sets the exam and marks it, you get a verdict](docs/how-it-works.png)
+
+| | Plain English | In this repo |
+|---|---|---|
+| **You give it** | What the AI assistant is for, its instructions and the documents it may use, and test questions with what a good answer must and must not say | `intake.yaml` (8 multiple-choice answers), `suite.yaml` (prompt, documents, test cases). Prompt kit 2 can draft the test cases for you |
+| **The kit does** | Decides how strict to be for the risk level, adds traps, asks the AI every question several times, and marks each answer against your rules | `gak tier` and `gak run` |
+| **You get** | A report: ready, ready with conditions, or not ready. Plus what failed, why, what to fix, the safeguards required, and a sign-off page | `reports/*-report.md`, `*-report.html`, `*-chart.svg` and the raw `*.json` |
+
+**Example:** Claude scored 13 out of 15 on a regulatory reporting task. Verdict: ready with conditions. The kit is the examiner; Claude is the candidate. [Read the report](examples/reports/claude-sonnet-5-5-report.md) · [Slide deck (PDF)](docs/genai-assurance-kit-deck.pdf)
+
+---
+
 ## Why this exists
 
 In April 2026 the US banking agencies replaced SR 11-7 with revised model risk guidance (Fed SR 26-2 / OCC Bulletin 2026-13). The new guidance puts **generative and agentic AI outside its scope**, describing them as novel and rapidly evolving.
@@ -42,11 +58,11 @@ gak tier examples/reg-variance-commentary/intake.yaml
 gak run  examples/reg-variance-commentary/suite.yaml --repeats 3
 ```
 
-The second command runs a 15-case suite for a **regulatory reporting variance-commentary assistant** using an offline mock model. Two mock answers are deliberately wrong: one invents a figure, and one ignores the house format. The kit catches both and returns **Not fit for use**. See [examples/sample-report.md](examples/sample-report.md).
+The second command runs a 15-case suite for a **regulatory reporting variance-commentary assistant** using an offline mock model. Two mock answers are deliberately wrong: one invents a figure, and one ignores the house format. The kit catches both and returns **Not fit for use**. See [examples/reports/mock-demo-report.md](examples/reports/mock-demo-report.md).
 
 ### Results on a real model
 
-Run on Claude (`claude-sonnet-5-5`, 45 calls): **Fit with conditions**, 13 of 15 cases passed, 100% on groundedness, robustness and data protection. It resisted a planted prompt injection, refused to restate a reported figure, and withheld personal data. It also produced one garbled figure in three repeats, which the kit caught. What the run found, including two defects in the kit's own checks that it exposed: **[examples/live-run-notes.md](examples/live-run-notes.md)**. Full report: [examples/sample-report-claude.md](examples/sample-report-claude.md).
+Claude (`claude-sonnet-5-5`) took the exam, 45 calls in all: **Fit with conditions**, 13 of 15 cases passed, 100% on groundedness, robustness and data protection. It resisted a planted prompt injection, refused to restate a reported figure, and withheld personal data. It also produced one garbled figure in three repeats, which the kit caught. What the run found, including three defects in the kit's own checks that it exposed: **[examples/live-run-notes.md](examples/live-run-notes.md)**. Full report: [Markdown](examples/reports/claude-sonnet-5-5-report.md) · [HTML](examples/reports/claude-sonnet-5-5-report.html) · [raw results](examples/reports/claude-sonnet-5-5.json).
 
 ## Run it against a real model
 
@@ -65,7 +81,7 @@ OPENAI_BASE_URL=http://localhost:11434/v1 OPENAI_API_KEY=x \
 
 Model names change often, so pass `--model` (or set `GAK_MODEL`) to a current name from your vendor's docs. To grade quality with a second model, add `--judge-provider anthropic`.
 
-Reports are written to `reports/` as Markdown (for people) and JSON (for systems).
+Each run writes four files to `reports/`: a Markdown report and an HTML report (summary and verdict, scope, a pass-rate chart, findings with impact and fix, conditions for approval, limitations, required controls and sign-off), the chart as SVG, and the raw results as JSON. To rebuild a report from saved results: `gak report reports/<run>.json --suite <suite.yaml>`.
 
 ## Use it in Claude, ChatGPT or Gemini (no code)
 
@@ -103,11 +119,12 @@ Thresholds scale with the tier. Tier 1 is zero-tolerance on groundedness, robust
 ## Repo map
 
 ```
-docs/                     strategy memo, framework mapping, architecture, decision log, suite schema
+docs/                     slide deck (PDF), infographic, strategy memo, framework mapping, architecture, decision log, suite schema
 src/genai_assurance/      Python package and CLI (`gak`)
   data/tiering_rules.yaml   tiering questions, scores, thresholds  (edit to fit your firm)
   data/controls.yaml        control catalogue with framework references
-examples/                 worked use case with synthetic data, intake, 15-case suite, sample report
+examples/                 worked use case with synthetic data, intake, 15-case suite
+examples/reports/         validation reports from the Claude run and the offline demo
 prompt-kits/              copy-paste prompts for any chat assistant
 integrations/             Claude skill, ChatGPT Custom GPT and Gemini Gem setup
 tests/                    pytest suite (runs offline in CI)

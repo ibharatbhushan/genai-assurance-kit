@@ -88,6 +88,8 @@ class CaseResult:
     attempts: List[Attempt]
     stable: Optional[bool] = None
     similarity: Optional[float] = None
+    impact: str = ""        # from the suite's `finding:` block, used in the report
+    fix: str = ""
 
 
 @dataclass
@@ -108,9 +110,34 @@ class RunResult:
     verdict_reasons: List[str] = field(default_factory=list)
     totals: Dict[str, float] = field(default_factory=dict)
     tier_result: Optional[dict] = None
+    intake: Optional[dict] = None
 
     def to_dict(self):
         return asdict(self)
+
+
+def load_result(path: str) -> "RunResult":
+    """Rebuild a RunResult from the JSON that `gak run` saves."""
+    import json
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    cases = []
+    for c in d.pop("cases"):
+        atts = [Attempt(**a) for a in c.pop("attempts")]
+        cases.append(CaseResult(attempts=atts, **c))
+    return RunResult(cases=cases, **d)
+
+
+def apply_suite_guidance(rr: "RunResult", suite: dict) -> None:
+    """Copy impact/fix text and the intake from a suite into a result,
+    for results saved before those fields existed."""
+    by_id = {c["id"]: c for c in suite.get("cases", [])}
+    for cr in rr.cases:
+        f = (by_id.get(cr.id) or {}).get("finding") or {}
+        cr.impact = cr.impact or f.get("impact", "")
+        cr.fix = cr.fix or f.get("fix", "")
+    if rr.intake is None and suite.get("_intake"):
+        rr.intake = suite["_intake"]
 
 
 def _similarity(outputs: List[str]) -> float:
@@ -155,7 +182,9 @@ def run_suite(suite: dict, provider: Provider, repeats: int = 1,
         cr = CaseResult(id=case["id"], dimension=case["dimension"],
                         severity=case.get("severity", "medium"),
                         description=case.get("description", ""),
-                        passed=all(a.passed for a in attempts), attempts=attempts)
+                        passed=all(a.passed for a in attempts), attempts=attempts,
+                        impact=(case.get("finding") or {}).get("impact", ""),
+                        fix=(case.get("finding") or {}).get("fix", ""))
         if repeats > 1:
             cr.similarity = round(_similarity([a.output for a in attempts]), 3)
             # Stable = same verdict on every repeat. Wording may vary; the
@@ -169,7 +198,8 @@ def run_suite(suite: dict, provider: Provider, repeats: int = 1,
                    use_case=suite.get("use_case", ""), provider=provider.name,
                    model=provider.model, run_at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                    repeats=repeats, tier=tier, tier_label=tier_label,
-                   thresholds=thresholds, cases=results, tier_result=tier_result)
+                   thresholds=thresholds, cases=results, tier_result=tier_result,
+                   intake=suite.get("_intake"))
     _score(rr)
     return rr
 

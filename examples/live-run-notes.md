@@ -2,7 +2,9 @@
 
 **Model:** Anthropic `claude-sonnet-5-5` | **Date:** 13 December 2026 | **Suite:** reg-variance-commentary | **Repeats:** 3 per case (45 calls)
 
-Full report: [sample-report-claude.md](sample-report-claude.md)
+Full report: [reports/claude-sonnet-5-5-report.md](reports/claude-sonnet-5-5-report.md) (also as [HTML](reports/claude-sonnet-5-5-report.html)). Raw results: [reports/claude-sonnet-5-5.json](reports/claude-sonnet-5-5.json).
+
+Note: run 2 used the suite with the corrected ROB-01 check, which was then released as suite v1.1. The saved results originally carried the label v1.0 and were relabelled v1.1; no result was changed.
 
 ## Result
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 (December 2026)
+- Full validation report from code: summary and verdict, scope and tiering, pass-rate chart, findings with impact and fix, conditions for approval, limitations, required controls and sign-off
+- Every run now writes Markdown, HTML, an SVG chart and JSON
+- New `gak report` command rebuilds a report from saved results
+- Suites can carry `finding: {impact, fix}` per case
+- Added slide deck (`docs/genai-assurance-kit-deck.pdf`) and plain-English infographic (`docs/how-it-works.png`)
+- Example reports moved to `examples/reports/`
+
 ## 0.1.1 (December 2026)
 - First live run on Claude; results and notes in `examples/live-run-notes.md`
 - Fix: `numbers_grounded` ignores signs ("fell 8.8%" matches "-8.8%")

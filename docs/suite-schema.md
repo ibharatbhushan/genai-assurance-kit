@@ -31,6 +31,9 @@ cases:                       # required
     input: The user's request
     checks:                  # all must pass for the case to pass
       - {type: contains, values: ["a", "b"]}
+    finding:                 # optional; shown in the report if this case fails
+      impact: What goes wrong in production if this fails
+      fix: The recommended fix
     mock_response: "..."     # optional, used only by the offline mock provider
     mock_responses: ["...", "..."]   # optional, one per repeat
 ```
