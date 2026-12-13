@@ -1,0 +1,17 @@
+use_case: Regulatory reporting variance commentary assistant
+description: >
+  Drafts quarter-on-quarter variance commentary for regulatory reporting
+  reviewers, using only the variance pack and business-line driver notes.
+  A reporting analyst reviews and edits every draft before it is used.
+owner: Regulatory Reporting (example)
+model: Any general-purpose LLM via API
+
+answers:
+  decision_impact: supports_human_decision
+  audience: internal_with_external_use
+  regulatory_exposure: direct
+  data_sensitivity: confidential
+  autonomy: drafts_reviewed
+  human_review: every_output
+  volume: low
+  reversibility: easily_reversed

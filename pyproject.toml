@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genai-assurance-kit"
+version = "0.1.0"
+description = "Risk-tier, test and document GenAI use cases in regulated financial services. Works with Claude, OpenAI and Gemini models."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Bharat Bhushan"}]
+keywords = ["genai", "llm", "model risk", "ai governance", "validation", "banking", "evals"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Office/Business :: Financial",
+]
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.40"]
+openai = ["openai>=1.40"]
+gemini = ["google-genai>=1.0"]
+all = ["anthropic>=0.40", "openai>=1.40", "google-genai>=1.0"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+gak = "genai_assurance.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+genai_assurance = ["data/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

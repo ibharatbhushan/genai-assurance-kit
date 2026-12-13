@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Validate example suites
+        run: |
+          for s in examples/*/suite.yaml; do gak validate "$s"; done
+      - name: Offline demo run
+        run: gak run examples/reg-variance-commentary/suite.yaml --repeats 3 --out reports
+
+  # Optional live gate. Add ANTHROPIC_API_KEY as a repository secret to enable.
+  live-eval:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[anthropic]"
+      - name: Run suite against Claude (skipped if no key)
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "No key set, skipping"; exit 0; fi
+          gak run examples/reg-variance-commentary/suite.yaml --provider anthropic --repeats 3 --out reports
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validation-report
+          path: reports/
+          if-no-files-found: ignore
