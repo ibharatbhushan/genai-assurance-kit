@@ -122,7 +122,7 @@ def _similarity(outputs: List[str]) -> float:
 
 def run_suite(suite: dict, provider: Provider, repeats: int = 1,
               judge: Optional[Provider] = None, tier: Optional[int] = None,
-              stability_threshold: float = 0.6, progress=None) -> RunResult:
+              progress=None) -> RunResult:
     rules = load_rules()
     tier_result = None
     if tier is None and suite.get("_intake"):
@@ -158,8 +158,9 @@ def run_suite(suite: dict, provider: Provider, repeats: int = 1,
                         passed=all(a.passed for a in attempts), attempts=attempts)
         if repeats > 1:
             cr.similarity = round(_similarity([a.output for a in attempts]), 3)
-            same_verdict = len({a.passed for a in attempts}) == 1
-            cr.stable = same_verdict and cr.similarity >= stability_threshold
+            # Stable = same verdict on every repeat. Wording may vary; the
+            # text similarity is reported for information only.
+            cr.stable = len({a.passed for a in attempts}) == 1
         results.append(cr)
         if progress:
             progress(n, len(suite["cases"]), cr)

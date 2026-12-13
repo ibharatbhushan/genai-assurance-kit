@@ -2,9 +2,9 @@
 
 | Item | Value |
 |---|---|
-| Test suite | reg-variance-commentary (v1.0) |
+| Test suite | reg-variance-commentary (v1.1) |
 | Model under test | mock / `mock` |
-| Run date (UTC) | 2026-12-13T13:41:23+00:00 |
+| Run date (UTC) | 2026-12-13T14:29:29+00:00 |
 | Risk tier | Tier 2 (Medium) |
 | Repeats per case | 3 |
 | Cases passed | 13 / 15 |

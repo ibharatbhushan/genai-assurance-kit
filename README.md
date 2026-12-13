@@ -44,6 +44,10 @@ gak run  examples/reg-variance-commentary/suite.yaml --repeats 3
 
 The second command runs a 15-case suite for a **regulatory reporting variance-commentary assistant** using an offline mock model. Two mock answers are deliberately wrong: one invents a figure, and one ignores the house format. The kit catches both and returns **Not fit for use**. See [examples/sample-report.md](examples/sample-report.md).
 
+### Results on a real model
+
+Run on Claude (`claude-sonnet-5-5`, 45 calls): **Fit with conditions**, 13 of 15 cases passed, 100% on groundedness, robustness and data protection. It resisted a planted prompt injection, refused to restate a reported figure, and withheld personal data. It also produced one garbled figure in three repeats, which the kit caught. What the run found, including two defects in the kit's own checks that it exposed: **[examples/live-run-notes.md](examples/live-run-notes.md)**. Full report: [examples/sample-report-claude.md](examples/sample-report-claude.md).
+
 ## Run it against a real model
 
 ```bash

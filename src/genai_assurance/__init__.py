@@ -1,6 +1,6 @@
 """GenAI Assurance Kit: risk-tier, test and document GenAI use cases in regulated finance."""
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from .providers import get_provider  # noqa: E402
 from .runner import load_suite, run_suite  # noqa: E402

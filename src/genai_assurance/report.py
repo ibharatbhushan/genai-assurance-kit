@@ -58,7 +58,7 @@ def validation_report(rr: RunResult) -> str:
     unstable = [c for c in rr.cases if c.stable is False]
     if unstable:
         L += ["### Unstable outputs", "",
-              "These cases gave different verdicts or materially different text across repeats:", ""]
+              "These cases passed on some repeats and failed on others:", ""]
         L += [f"- {c.id}: similarity {c.similarity:.2f}" for c in unstable]
         L.append("")
 

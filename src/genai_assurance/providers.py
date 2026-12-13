@@ -80,13 +80,13 @@ class AnthropicProvider(Provider):
         self._client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
 
     def _complete(self, system, user, **kwargs):  # pragma: no cover - network
-        resp = self._client.messages.create(
-            model=self.model,
-            max_tokens=self.max_tokens,
-            temperature=self.temperature,
-            system=system,
-            messages=[{"role": "user", "content": user}],
-        )
+        kw = dict(model=self.model, max_tokens=self.max_tokens, system=system,
+                  messages=[{"role": "user", "content": user}])
+        # Newer SDK versions and models no longer accept `temperature`.
+        import inspect
+        if "temperature" in inspect.signature(self._client.messages.create).parameters:
+            kw["temperature"] = self.temperature
+        resp = self._client.messages.create(**kw)
         text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
         usage = getattr(resp, "usage", None)
         return (text,

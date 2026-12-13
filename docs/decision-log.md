@@ -31,3 +31,8 @@ Short records of the main design decisions and why they were made.
 
 **Decision:** Ship copy-paste prompt kits for chat assistants as well as the CLI.
 **Why:** Most people who need to tier or review a GenAI use case are in risk, compliance or the business, not engineering. They should be able to use the method on day one in the tool they already have.
+
+## ADR-007: Stability means the same verdict, not the same words
+
+**Decision:** A case is stable when every repeat gets the same pass/fail verdict. Text similarity is reported but does not decide stability.
+**Why:** The first live run showed well-behaved answers rephrasing freely across repeats. For a reviewer, a change in wording is harmless; a change in outcome (pass on one run, fail on the next) is the real risk.

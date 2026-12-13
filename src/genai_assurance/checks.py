@@ -52,7 +52,9 @@ def _luhn_ok(digits: str) -> bool:
 
 
 def normalize_number(tok: str) -> Optional[str]:
-    t = tok.replace("$", "").replace(",", "").replace("+", "").strip()
+    # Sign is dropped: "fell 8.8%" and "-8.8%" state the same figure, with the
+    # direction carried by the words. Direction errors are tested separately.
+    t = tok.replace("$", "").replace(",", "").replace("+", "").replace("-", "").strip()
     pct = t.endswith("%")
     t = t.rstrip("%")
     try:
