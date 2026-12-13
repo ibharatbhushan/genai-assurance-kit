@@ -68,4 +68,4 @@ Start with Step 1 now.
 
 ---
 
-Source: [GenAI Assurance Kit](../README.md). The same rules are in `src/genai_assurance/data/` if you want the CLI version (`gak tier`).
+Source: [GenAI Assurance Kit](https://github.com/ibharatbhushan/genai-assurance-kit). The same rules are in `src/genai_assurance/data/` if you want the CLI version (`gak tier`).
