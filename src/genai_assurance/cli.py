@@ -116,7 +116,7 @@ def main(argv=None):
     r.add_argument("--provider", default=os.getenv("GAK_PROVIDER", "mock"),
                    help="mock | anthropic | openai | gemini (default: mock)")
     r.add_argument("--model", help="model name (or set GAK_MODEL)")
-    r.add_argument("--repeats", type=int, default=1, help="runs per case; >1 measures stability")
+    r.add_argument("--repeats", type=int, default=3, help="runs per case (default: 3); >1 measures stability")
     r.add_argument("--temperature", type=float, default=0.0)
     r.add_argument("--tier", type=int, choices=[1, 2, 3], help="override the tier from the intake")
     r.add_argument("--judge-provider", help="provider for llm_judge checks (optional)")

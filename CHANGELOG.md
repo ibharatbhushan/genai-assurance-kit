@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased (15 December 2026)
+- `gak run` now asks every question 3 times by default (`--repeats 3`); pass `--repeats 1` for a single quick pass
+- README: new "How it works" section with a how-to-read-the-scorecard infographic (`docs/how-to-read-the-scorecard.png`) and a verdict label key
+- README: example result described as a score for the tested assistant, not for the model; scope widened to any custom AI assistant
+
 ## 0.2.0 (December 2026)
 - Full validation report from code: summary and verdict, scope and tiering, pass-rate chart, findings with impact and fix, conditions for approval, limitations, required controls and sign-off
 - Every run now writes Markdown, HTML, an SVG chart and JSON

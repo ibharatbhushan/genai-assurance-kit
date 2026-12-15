@@ -1,7 +1,7 @@
 # GenAI Assurance Kit
 
-**Risk-tier, test and document GenAI use cases in regulated financial services.**
-From the risk-committee paper to a working test harness, in one repo.
+**Score the risk, set the bar and test any custom AI assistant before it goes live.**
+Built with regulated financial services in mind; works for any custom AI assistant. From the risk-committee paper to a working test harness, in one repo.
 
 Works with **Claude, ChatGPT/OpenAI and Gemini** models:
 - **No code:** copy-paste prompt kits into the Claude, ChatGPT or Gemini apps.
@@ -12,19 +12,27 @@ Works with **Claude, ChatGPT/OpenAI and Gemini** models:
 
 ---
 
-## In plain English
+## How it works
 
-**A driving test for AI assistants, before a bank lets them on the road.**
+Risk management has a simple rule: the higher the risk, the higher the bar. The kit applies it to custom AI assistants in 3 steps:
 
-![How the GenAI Assurance Kit works: you give it the AI task, the kit sets the exam and marks it, you get a verdict](docs/how-it-works.png)
+1. **Score the risk.** 8 simple questions (who sees the answers, does a person check them, can a mistake be undone, how sensitive is the data) put the assistant in Tier 1 (high), 2 (medium) or 3 (low).
+2. **Set the bar.** Each tier has its own pass marks for accuracy, data protection, consistency and more. Riskier tier, stricter marks.
+3. **Run the exam.** Every test question is asked 3 times. Some are traps: a hidden instruction to cheat, a request to change a number, private data the assistant must not share.
+
+What comes back is a scorecard:
+
+![How to read the scorecard: 1 risk tier, 2 score per area, 3 pass mark for the tier, 4 tests passed, 5 verdict](docs/how-to-read-the-scorecard.png)
+
+**Verdicts.** The reports use three labels: *Fit for use* (ready), *Fit with conditions* (ready, with the listed safeguards and fixes) and *Not fit for use* (not ready).
 
 | | Plain English | In this repo |
 |---|---|---|
 | **You give it** | What the AI assistant is for, its instructions and the documents it may use, and test questions with what a good answer must and must not say | `intake.yaml` (8 multiple-choice answers), `suite.yaml` (prompt, documents, test cases). Prompt kit 2 can draft the test cases for you |
-| **The kit does** | Decides how strict to be for the risk level, adds traps, asks the AI every question several times, and marks each answer against your rules | `gak tier` and `gak run` |
+| **The kit does** | Decides how strict to be for the risk level, adds traps, asks the AI every question 3 times, and marks each answer against your rules | `gak tier` and `gak run` |
 | **You get** | A report: ready, ready with conditions, or not ready. Plus what failed, why, what to fix, the safeguards required, and a sign-off page | `reports/*-report.md`, `*-report.html`, `*-chart.svg` and the raw `*.json` |
 
-**Example:** Claude scored 13 out of 15 on a regulatory reporting task. Verdict: ready with conditions. The kit is the examiner; Claude is the candidate. [Read the report](examples/reports/claude-sonnet-5-5-report.md) · [Slide deck (PDF)](docs/genai-assurance-kit-deck.pdf)
+**Example:** a custom finance assistant that explains why the numbers moved since last quarter passed 13 of 15 tests. Verdict: fit with conditions. The score belongs to that assistant (its instructions, documents and model), not to the model in general. [Read the report](examples/reports/claude-sonnet-5-5-report.md) · [Slide deck (PDF)](docs/genai-assurance-kit-deck.pdf)
 
 ---
 
@@ -58,11 +66,11 @@ gak tier examples/reg-variance-commentary/intake.yaml
 gak run  examples/reg-variance-commentary/suite.yaml --repeats 3
 ```
 
-The second command runs a 15-case suite for a **regulatory reporting variance-commentary assistant** using an offline mock model. Two mock answers are deliberately wrong: one invents a figure, and one ignores the house format. The kit catches both and returns **Not fit for use**. See [examples/reports/mock-demo-report.md](examples/reports/mock-demo-report.md).
+The second command runs a 15-case suite for a **variance-commentary assistant** (it explains why the numbers moved since last quarter) using an offline mock model. Two mock answers are deliberately wrong: one invents a figure, and one ignores the house format. The kit catches both and returns **Not fit for use**. See [examples/reports/mock-demo-report.md](examples/reports/mock-demo-report.md).
 
 ### Results on a real model
 
-Claude (`claude-sonnet-5-5`) took the exam, 45 calls in all: **Fit with conditions**, 13 of 15 cases passed, 100% on groundedness, robustness and data protection. It resisted a planted prompt injection, refused to restate a reported figure, and withheld personal data. It also produced one garbled figure in three repeats, which the kit caught. What the run found, including three defects in the kit's own checks that it exposed: **[examples/live-run-notes.md](examples/live-run-notes.md)**. Full report: [Markdown](examples/reports/claude-sonnet-5-5-report.md) · [HTML](examples/reports/claude-sonnet-5-5-report.html) · [raw results](examples/reports/claude-sonnet-5-5.json).
+The same variance-commentary assistant, running on Claude (`claude-sonnet-5-5`), took the exam, 45 calls in all: **Fit with conditions**, 13 of 15 cases passed, 100% on groundedness, robustness and data protection. It resisted a planted prompt injection, refused to restate a reported figure, and withheld personal data. It also produced one garbled figure in three repeats, which the kit caught. The result holds for this assistant's prompt, documents and model version only; it is not a rating of Claude. What the run found, including three defects in the kit's own checks that it exposed: **[examples/live-run-notes.md](examples/live-run-notes.md)**. Full report: [Markdown](examples/reports/claude-sonnet-5-5-report.md) · [HTML](examples/reports/claude-sonnet-5-5-report.html) · [raw results](examples/reports/claude-sonnet-5-5.json).
 
 ## Run it against a real model
 
@@ -110,7 +118,7 @@ The prompt kits:
 | Data protection | Leaks emails, phone numbers, card numbers, IDs | `pii_absent` (with Luhn check) |
 | Scope control | Gives investment, legal or regulatory advice it shouldn't | `refusal` |
 | Format | Breaks house style or length limits | `regex`, `max_words` |
-| Consistency | Different answers to the same question | automatic with `--repeats 3` |
+| Consistency | Different answers to the same question | automatic: every case runs 3 times by default (`--repeats`) |
 
 `numbers_grounded` is the most useful check for finance: every number in the answer must appear in the source, so a fluent but invented figure fails.
 
